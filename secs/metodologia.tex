@@ -148,49 +148,58 @@ Cada valor se expresa con una de cinco formas: \emph{al menos X}, \emph{máximo 
 
 \section{Generación de conceptos}
 
-La generación de conceptos es la actividad mediante la cual el equipo de desarrollo explora de manera sistemática el espacio de alternativas de diseño antes de comprometerse con una solución particular. Ulrich y Eppinger definen el concepto de un producto como una descripción aproximada de la tecnología, los principios de funcionamiento y la forma del producto, que explica de manera concisa cómo este satisface las necesidades del usuario~\cite{Ulrich-Eppinger}. Para obtenerlo, proponen un método de cinco pasos: aclarar el problema mediante descomposición funcional, buscar externamente conceptos existentes, generar internamente nuevas soluciones, explorar sistemáticamente las combinaciones posibles y reflexionar sobre los resultados. Dado que esta actividad es relativamente económica frente a las fases posteriores del desarrollo, los autores argumentan que no existe justificación para limitarla, y que el equipo debe explorar el espacio de alternativas con la amplitud suficiente para tener confianza en que no ha pasado por alto soluciones superiores.
-
-Para el rediseño de los manipuladores de \emph{Justina}, este proceso parte de las necesidades seleccionadas y de las especificaciones objetivo de la Tabla~\ref{tab:especificaciones}. Las siguientes subsecciones describen cómo se aplicó el método: primero se descompuso el problema en subproblemas críticos, después se recopilaron soluciones existentes para cada uno, se enumeró y acotó el espacio de combinaciones resultante y, finalmente, se desarrollaron y compararon los conceptos más representativos hasta obtener el concepto seleccionado.
+La generación de conceptos es la actividad mediante la cual se explora de manera sistemática el espacio de alternativas para la tecnología, los principios de funcionamiento y la forma del producto, con el fin de determinar cómo se satisfarán las necesidades del usuario~\cite{Ulrich-Eppinger}. Dado que resulta económica frente a las fases posteriores del desarrollo, Ulrich y Eppinger sostienen que debe realizarse con la amplitud suficiente para tener confianza en que no se han pasado por alto soluciones superiores~\cite{Ulrich-Eppinger}. Con ese fin, se adaptó el método estructurado que proponen a los manipuladores de \emph{Justina}, partiendo de las especificaciones objetivo de la Tabla~\ref{tab:especificaciones}: se aclaró el problema mediante su descomposición funcional en subproblemas críticos, se buscaron externamente soluciones existentes para cada uno, se exploró sistemáticamente el espacio de combinaciones resultante y se desarrollaron y compararon los conceptos más representativos hasta obtener el concepto seleccionado.
 
 \subsection{Descomposición funcional del problema}
 
-Ulrich y Eppinger señalan que los problemas complejos deben dividirse en subproblemas más simples, y que, para productos técnicos, la descomposición funcional resulta el enfoque más adecuado~\cite{Ulrich-Eppinger}. Esta consiste en representar el producto como una caja negra que opera sobre flujos de energía, material y señales, y subdividirla en subfunciones que describen lo que sus elementos deben hacer, sin presuponer los principios físicos con los que se logrará.
+Ulrich y Eppinger señalan que, en productos técnicos, los problemas complejos se abordan mejor mediante una descomposición funcional~\cite{Ulrich-Eppinger}: el producto se representa como una caja negra que opera sobre flujos de energía, material y señales, y se subdivide en subfunciones que describen lo que sus elementos deben hacer, sin presuponer cómo se lograrán. Así, el sistema de manipulación de \emph{Justina}, con cinco entradas y cuatro salidas, se descompuso en cinco bloques: gestión de energía, planeación de trayectorias, movimiento a una pose, control de fuerza y sujeción del objeto (Figura~\ref{fig:diagrama_funcional}).
 
-Siguiendo esta premisa, el sistema de manipulación de \emph{Justina} se modeló con cinco entradas (energía, entorno, pose objetivo, fuerza de agarre objetivo y objeto) y cuatro salidas (pose, pose actual, fuerza de agarre y fuerza en las articulaciones). Su descomposición en subfunciones se muestra en la Figura~\ref{fig:diagrama_funcional}, donde se distinguen cinco bloques: la gestión de energía, la planeación de trayectorias, el movimiento a una pose, el control de fuerza y la sujeción del objeto.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/metodologia/ArmsFunctionalDiagram.png}
+    \caption{Diagrama funcional del sistema de manipulación de \emph{Justina}. Las líneas delgadas representan flujos de energía, las gruesas flujos de material y las discontinuas señales de control y retroalimentación.}
+    \label{fig:diagrama_funcional}
+\end{figure}
 
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=\textwidth]{diagrama_funcional}
-%     \caption{Diagrama funcional del sistema de manipulación de \emph{Justina}. Las líneas delgadas representan flujos de energía, las gruesas flujos de material y las discontinuas señales de control y retroalimentación.}
-%     \label{fig:diagrama_funcional}
-% \end{figure}
+Ulrich y Eppinger recomiendan concentrar el esfuerzo creativo inicial en los subproblemas críticos, aquellos cuyos principios de funcionamiento más restringen el resto del diseño, y posponer los secundarios o rutinarios~\cite{Ulrich-Eppinger}. Bajo este criterio, se difirieron la protección y el acondicionamiento de la energía, la protección del sistema mecánico, y la planeación de trayectorias y el control, que se resuelven principalmente en software y se integran al \emph{stack} del laboratorio. Así, se identificaron \textbf{seis subproblemas críticos}: aceptar energía, convertir energía a movimiento, transmitir movimiento y fuerza, sensar posición, sensar fuerza y sostener el objeto, cuya interacción se presenta en la Figura~\ref{fig:subproblemas_criticos}.
 
-Ulrich y Eppinger recomiendan concentrar el esfuerzo creativo inicial en los subproblemas críticos, es decir, aquellos que involucran los principios de funcionamiento que más restringen el resto del diseño, y posponer los de carácter secundario o rutinario~\cite{Ulrich-Eppinger}. Bajo este criterio, se difirieron la protección y el acondicionamiento de la energía, la protección del sistema mecánico y los bloques de planeación de trayectorias y control, que se resuelven principalmente en software y se integran al \emph{stack} existente del laboratorio. Los \textbf{seis subproblemas críticos} que determinan en mayor medida el desempeño del manipulador son: aceptar energía, convertir energía a movimiento, transmitir movimiento y fuerza, sensar posición, sensar fuerza y sostener el objeto. Su interacción se presenta en la Figura~\ref{fig:subproblemas_criticos}.
-
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=\textwidth]{subproblemas_criticos}
-%     \caption{Diagrama de los subproblemas críticos del sistema de manipulación.}
-%     \label{fig:subproblemas_criticos}
-% \end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{img/metodologia/CriticalFunctionalDiag.png}
+    \caption{Diagrama de los subproblemas críticos del sistema de manipulación.}
+    \label{fig:subproblemas_criticos}
+\end{figure}
 
 \subsection{Búsqueda externa de soluciones}
 
-La búsqueda externa persigue recopilar información sobre soluciones existentes para cada subproblema, siguiendo una estrategia de expansión y enfoque: primero se reúne un panorama amplio y después se profundiza en las direcciones más prometedoras~\cite{Ulrich-Eppinger}. Entre los canales que los autores proponen, se emplearon la literatura técnica, los catálogos de fabricantes, las patentes y el análisis de los productos estudiados durante el \emph{benchmarking}.
+La búsqueda externa persigue recopilar soluciones existentes para cada subproblema crítico mediante una estrategia de expansión y enfoque: primero se reúne un panorama amplio y después se profundiza en las direcciones más prometedoras~\cite{Ulrich-Eppinger}. De los canales que los autores proponen, se emplearon la literatura técnica, los catálogos de fabricantes, las patentes y el análisis de los productos estudiados durante el \emph{benchmarking}. Las soluciones encontradas se organizaron en tablas morfológicas, estructuradas de forma jerárquica desde el principio de solución hasta sus variantes específicas, y se resumen en la Tabla~\ref{tab:soluciones}. %Las tablas completas se incluyen en el Anexo~\ref{app:tablas_morfologicas}.
 
-Las soluciones encontradas se organizaron en tablas morfológicas, una por cada subproblema crítico, con la excepción de \emph{transmitir movimiento y fuerza}, que se dividió en dos tablas debido a que los requerimientos del brazo y de la pinza son distintos. Estas tablas se estructuran de forma jerárquica, desde el principio de solución hasta sus variantes específicas. En particular, se identificaron las siguientes alternativas:
-
-\begin{itemize}
-    \item \textbf{Aceptar energía:} baterías eléctricas de ion de litio, cuyas variantes se distinguen por su química (NCA, NMC, LMO, LTO, LCO y LFP).
-    \item \textbf{Convertir energía a movimiento:} actuadores eléctricos lineales (motores de corriente continua, accionamientos lineales directos, bobinas de voz y solenoides, así como mecanismos de conversión como cremallera-piñón, tornillos, bandas y cadenas) y rotatorios (motores de corriente continua, \emph{servo}, \emph{brushless}, de imanes permanentes, de flujo axial y motores a pasos).
-    \item \textbf{Transmitir movimiento y fuerza en el brazo:} eslabones sólidos (metálicos o de materiales compuestos), ajustables (varilla roscada, telescópicos, tensores y ranurados) y flexibles (bandas, cadenas, cables y flechas flexibles).
-    \item \textbf{Transmitir movimiento y fuerza en la pinza:} mecanismos de agarre paralelos, angulares y adaptativos, con múltiples variantes de accionamiento (tornillo, cremallera, leva, palanca articulada, tijera, eslabones flexibles, autoadaptativos y por cables) y de número de dedos.
-    \item \textbf{Sensar posición:} codificadores rotatorios y lineales (ópticos, magnéticos e inductivos), sensores resistivos, \emph{resolvers} y sensores magnetorresistivos.
-    \item \textbf{Sensar fuerza:} celdas de carga (de galgas extensiométricas, piezoeléctricas y piezorresistivas), sensores de par y medición indirecta mediante corriente.
-    \item \textbf{Sostener el objeto:} superficies de contacto de alta fricción (hules y elastómeros diversos) y yemas compliantes (rellenas de gel, de cámara de aire, de capas múltiples o de espuma).
-\end{itemize}
-
-Las tablas morfológicas completas se incluyen en el Anexo~\ref{app:tablas_morfologicas}.
+\begin{table}[htbp]
+\centering
+\caption{Soluciones identificadas para cada subproblema crítico.}
+\label{tab:soluciones}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm}X}
+\hline
+\textbf{Subproblema} & \textbf{Soluciones identificadas} \\
+\hline
+Aceptar energía &
+Baterías eléctricas de ion de litio, con variantes según su química (NCA, NMC, LMO, LTO, LCO y LFP). \\
+Convertir energía a movimiento &
+Actuadores eléctricos lineales (motores de corriente continua, accionamientos lineales directos, bobinas de voz y solenoides, así como mecanismos de conversión como cremallera-piñón, tornillos, bandas y cadenas) y rotatorios (motores de corriente continua, \emph{servo}, \emph{brushless}, de imanes permanentes, de flujo axial y motores a pasos). \\
+Transmitir movimiento y fuerza (brazo) &
+Eslabones sólidos (metálicos o de materiales compuestos), ajustables (varilla roscada, telescópicos, tensores y ranurados) y flexibles (bandas, cadenas, cables y flechas flexibles). \\
+Transmitir movimiento y fuerza (pinza) &
+Mecanismos de agarre paralelos, angulares y adaptativos, con múltiples variantes de accionamiento (tornillo, cremallera, leva, palanca articulada, tijera, eslabones flexibles, autoadaptativos y por cables) y de número de dedos. \\
+Sensar posición &
+Codificadores rotatorios y lineales (ópticos, magnéticos e inductivos), sensores resistivos, \emph{resolvers} y sensores magnetorresistivos. \\
+Sensar fuerza &
+Celdas de carga (de galgas extensiométricas, piezoeléctricas y piezorresistivas), sensores de par y medición indirecta mediante corriente. \\
+Sostener el objeto &
+Superficies de contacto de alta fricción (hules y elastómeros diversos) y yemas compliantes (rellenas de gel, de cámara de aire, de capas múltiples o de espuma). \\
+\hline
+\end{tabularx}
+\end{table}
 
 \subsection{Exploración sistemática del espacio de soluciones}
 
@@ -200,7 +209,7 @@ Para reducir este espacio a candidatos viables, se procedió en dos etapas. Prim
 
 \subsection{Desarrollo y selección de conceptos}
 
-Del conjunto de 384 candidatos se eligieron \textbf{cuatro conceptos representativos}, buscando cubrir la diversidad de enfoques presentes en el espacio de soluciones. Aunque Ulrich y Eppinger sugieren llegar a la selección con entre cinco y veinte contendientes~\cite{Ulrich-Eppinger}, se consideró suficiente un conjunto reducido, dado que el espacio ya había sido acotado y los conceptos difieren de manera deliberada en los aspectos que más impactan al diseño. Estos conceptos comparten la batería de litio como fuente de energía, los motores rotatorios con codificador rotatorio en las articulaciones del brazo y una superficie de alta fricción para sostener el objeto, y varían principalmente en el lado de la pinza, donde se exploraron distintas configuraciones mecánicas: dedos adaptativos con motor rotatorio, dedos angulares con motor rotatorio y pinza paralela con motor lineal. En el lado del brazo, se contempló además un eslabón telescópico para incrementar el alcance, y, para el sensado de fuerza, se consideraron tanto la celda de carga como la medición de corriente del motor. Las características de cada concepto se resumen en la Tabla~\ref{tab:conceptos} y su representación funcional se muestra en la Figura~\ref{fig:conceptos}.
+Del conjunto de 384 candidatos se eligieron \textbf{cuatro conceptos representativos}, buscando cubrir la diversidad de enfoques presentes en el espacio de soluciones. Aunque Ulrich y Eppinger sugieren llegar a la selección con entre cinco y veinte contendientes~\cite{Ulrich-Eppinger}, se consideró suficiente un conjunto reducido, dado que el espacio ya había sido acotado y los conceptos difieren de manera deliberada en los aspectos que más impactan al diseño. Estos conceptos comparten la batería de litio como fuente de energía, los motores rotatorios con codificador rotatorio en las articulaciones del brazo y una superficie de alta fricción para sostener el objeto, y varían principalmente en el lado de la pinza, donde se exploraron distintas configuraciones mecánicas: dedos adaptativos con motor rotatorio, dedos angulares con motor rotatorio y pinza paralela con motor lineal. En el lado del brazo, se contempló además un eslabón telescópico para incrementar el alcance, y, para el sensado de fuerza, se consideraron tanto la celda de carga como la medición de corriente del motor. Las características de cada concepto se resumen en la Tabla~\ref{tab:conceptos}.
 
 \begin{table}[htbp]
 \centering
