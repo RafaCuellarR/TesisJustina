@@ -1,9 +1,67 @@
-Bajo la metodología aplicada, el concepto seleccionado es una propuesta que integra los atributos más destacados de las alternativas mejor evaluadas, por lo que, en principio, cumple las especificaciones objetivo y satisface las necesidades del usuario. Sin embargo, esta propuesta está lejos de ser un producto; su materialización, primero en un prototipo, depende de factores tecnológicos y económicos que acotan el espacio de soluciones. En el caso de los manipuladores de \emph{Justina}, los condicionantes principales fueron el tiempo y el presupuesto.
-
+Bajo la metodología aplicada, el concepto seleccionado es una propuesta que integra los atributos más destacados de las alternativas mejor evaluadas, por lo que, en principio, cumple las especificaciones objetivo y satisface las necesidades del usuario. Sin embargo, esta propuesta está lejos de ser un producto; su materialización, primero en un prototipo, depende de factores tecnológicos y económicos que acotan el espacio de soluciones. En el caso de los brazos de \emph{Justina}, los condicionantes principales fueron el tiempo y el presupuesto.
 
 Con apenas dos meses hasta el Torneo Mexicano de Robótica y dos meses más antes de la RoboCup, el proyecto exigió prototipos que acompañaran los avances del resto del laboratorio de Bio-Robótica. Para lograrlo, se adoptó una perspectiva mecatrónica que permitió considerar e integrar la mecánica, la electrónica y el \emph{software}, coordinando el desarrollo simultáneo del manipulador y del efector final. Ante un presupuesto ajustado y competencias inminentes, el equipo de diseño tomó decisiones rápidas frente a la incertidumbre, cuyos criterios se abordan en cada una de las secciones de este capítulo.
 
 \section{Diseño mecánico}
+
+Aunque el marco metodológico establecido se centra en el manipulador y el efector final de \emph{Justina}, integrar estos elementos requiere considerar otros subsistemas involucrados en la manipulación, específicamente el torso y la cabeza. En consecuencia, se reporta la concepción y manufactura del conjunto.
+
+\subsection{Torso y cabeza}
+
+El torso varía la altura de \emph{Justina} entre 1.25 y 1.55~m para ampliar el alcance de los manipuladores y, además, sostiene los brazos, la pantalla y la cabeza. Para ello se adoptó una arquitectura de dos secciones: una estructura fija, anclada a la base móvil FESTO Robotino~4\ct{1}, que concentra la mayor parte de la masa (cerca de 4~kg) y aloja el soporte de la computadora\ct{3}, la bocina\ct{7} y el cableado; y una sección móvil, de cerca de 1~kg sin los brazos, que asciende y desciende con el actuador lineal\ct{4} junto con los brazos, la pantalla y la cabeza. La figura~\ref{fig:torso_cabeza} muestra el conjunto y la tabla~\ref{tab:torso_cabeza_specs} resume las especificaciones principales.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{minipage}[c]{0.25\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/diseño/torso_cabeza_rviz.png}
+    \end{minipage}
+    \hspace{2em}
+    \begin{minipage}[c]{0.4\textwidth}
+        \small
+        \begin{tabular}{@{}r@{\hspace{0.8em}}l@{}}
+            \textbf{1}  & Base móvil FESTO Robotino~4 \\
+            \textbf{2}  & Placa base circular \\
+            \textbf{3}  & Soporte de la computadora \\
+            \textbf{4}  & Actuador lineal \\
+            \textbf{5}  & Guías lineales \\
+            \textbf{6}  & Repisa intermedia \\
+            \textbf{7}  & Bocina \\
+            \textbf{8}  & Repisa superior \\
+            \textbf{9}  & Perfil vertical del pecho \\
+            \textbf{10} & Perfil horizontal del pecho \\
+            \textbf{11} & Pantalla y escuadra de soporte \\
+            \textbf{12} & Cuello \\
+            \textbf{13} & Cabeza \\
+        \end{tabular}
+    \end{minipage}
+    \caption{Torso y cabeza de \emph{Justina} en RViz.}
+    \label{fig:torso_cabeza}
+\end{figure}
+
+El torso se desarrolló en paralelo a los brazos con materiales del inventario del laboratorio y piezas impresas en policarbonato, entre ellos perfiles de aluminio de 20~mm por 20~mm provenientes del prototipo cartesiano para la categoría \emph{Logistics} de la RoboCup~2025. La estructura fija se compone de una placa base circular\ct{2} de MDF laminado, anclada a la Robotino~4 con escuadras, y de cuatro perfiles verticales que confinan el actuador entre una repisa intermedia\ct{6} y una superior\ct{8}. El actuador, un \emph{Glideforce} LACT12P-12V-10 de Pololu, tiene una capacidad de elevación de 25~kgf que supera ampliamente la masa de la sección móvil. Para que trabaje únicamente en dirección axial, el desplazamiento se guía con tres guías lineales\ct{5} y nueve rodamientos lineales, que absorben los momentos generados por la carga excéntrica de los brazos extendidos y de la pantalla.
+
+La sección móvil se compone del vástago del actuador, del perfil vertical\ct{9} y del perfil horizontal\ct{10} que conforman el pecho, y del tramo superior que actúa como cuello\ct{12}. En los extremos del perfil horizontal se montan los brazos, con una separación de 50~cm entre ellos, y del pecho se proyecta una escuadra que sostiene la pantalla\ct{11}. La cabeza\ct{13} se acopla al cuello mediante una pieza de policarbonato y cuenta con dos servomotores Dynamixel MX-28 que le otorgan dos grados de libertad: giro horizontal (\emph{pan}) e inclinación vertical (\emph{tilt}). En su extremo se monta la careta, un micrófono direccional Rode VideoMic y una cámara RGB-D ASUS Xtion Pro Live, de modo que se orientan junto con la cabeza. Al no disponerse de un ensamble CAD completo, el robot se representa mediante un modelo URDF de geometrías simplificadas, visualizado en RViz.
+
+\begin{table}[!ht]
+    \centering
+    \small
+    \begin{tabular}{@{}llr@{}}
+        \hline
+        \textbf{Elemento} & \textbf{Parámetro} & \textbf{Valor} \\
+        \hline
+        Torso & Altura del robot & 1.25--1.55~m \\
+        Actuador lineal & Carrera total (útil) & 305~mm (300~mm) \\
+         & Capacidad de elevación & 25~kgf (245~N) \\
+         & Carga estática máxima & 250~kgf (2.45~kN) \\
+         & Alimentación y reducción & 12~V, 10:1 \\
+        Cabeza & Giro (\emph{pan}) & $\pm 44^\circ$ \\
+         & Inclinación (\emph{tilt}) & $+42^\circ$ / $-25^\circ$ \\
+        \hline
+    \end{tabular}
+    \caption{Especificaciones principales del torso y la cabeza. Los límites angulares se configuran por \emph{software}.}
+    \label{tab:torso_cabeza_specs}
+\end{table}
 
 \subsection{Manipulador}
 
